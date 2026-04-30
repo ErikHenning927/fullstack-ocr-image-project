@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ai-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: serial-ocr-agent
+    ports:
+      - "9000:9000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    extra_hosts:
+      # Permite acessar localhost do host a partir do container
+      - "host.docker.internal:host-gateway"
+networks:
+  default:
+    name: serial-ocr-network
